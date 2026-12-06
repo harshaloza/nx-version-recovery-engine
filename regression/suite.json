@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "name": "NX 12 to NX 10 recovery corpus",
+  "cases": [
+    {
+      "name": "CREATED IN NX 10 SAVE IN NX 12",
+      "source": "D:\\NX CONVERTER\\phase1\\samples\\incoming\\CREATED IN NX 10 SAVE IN NX 12.prt",
+      "reference": "D:\\NX CONVERTER\\phase1\\samples\\incoming\\CREATED IN NX 10.prt",
+      "sha256": "AE429135ADB2D646FE9E5BAE665A9A9AC01152DA52AD75501F18FCAB3C4E11C6",
+      "expect": {
+        "verdict": "GeometryRecovered",
+        "sourceBodies": 16,
+        "recoveredBodies": 16,
+        "geometryPass": true,
+        "propertiesPass": true,
+        "hybridAccepted": true,
+        "minHybridFeatures": 39
+      },
+      "baseline": "job 20261205-233141-CREATED_IN_NX_10_SAVE_IN_NX_12-C12A (tool 0.6.0)"
+    },
+    {
+      "name": "CREATED IN NX 10",
+      "source": "D:\\NX CONVERTER\\phase1\\samples\\incoming\\CREATED IN NX 10.prt",
+      "reference": null,
+      "sha256": "CD59846ECEF4B4744BF4CD38CFD036767B748DEF7EBBCF0DBB3E5776582F6826",
+      "expect": {
+        "verdict": "NoRecoveryNeeded",
+        "sourceBodies": null,
+        "recoveredBodies": null,
+        "geometryPass": null,
+        "propertiesPass": null,
+        "hybridAccepted": null,
+        "minHybridFeatures": null
+      },
+      "baseline": "job 20261205-233556-CREATED_IN_NX_10-7C8B (tool 0.6.0)"
+    },
+    {
+      "name": "synthetic_nx12",
+      "source": "D:\\NX CONVERTER\\phase1\\runs\\20261205-171823-synthetic-props\\make\\synthetic_nx12.prt",
+      "reference": null,
+      "sha256": "58A8C7A802A0A50B493210E618ACC0B0D73A3D979E2F4AC1DF3478588278DA69",
+      "expect": {
+        "verdict": "GeometryRecovered",
+        "sourceBodies": 2,
+        "recoveredBodies": 2,
+        "geometryPass": true,
+        "propertiesPass": true,
+        "hybridAccepted": false,
+        "minHybridFeatures": null
+      },
+      "baseline": "job 20261205-233607-synthetic_nx12-9ACE (tool 0.6.0)"
+    }
+  ]
+}

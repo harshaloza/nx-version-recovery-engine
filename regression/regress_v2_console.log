@@ -1,0 +1,333 @@
+﻿regression 20261206-085218-regression-3D5C: 11 parts
+    D:\NX CONVERTER\jobs\batches\20261206-085218-regression-3D5C
+
+=== 1/11  CREATED IN NX 10 SAVE IN NX 12: D:\NX CONVERTER\phase1\samples\incoming\CREATED IN NX 10 SAVE IN NX 12.prt
+job 20261206-085218-CREATED_IN_NX_10_SAVE_IN_NX_12-D6C3
+    D:\NX CONVERTER\jobs\20261206-085218-CREATED_IN_NX_10_SAVE_IN_NX_12-D6C3
+[08:52:18] Intake             Running           
+[08:52:19] Intake             Succeeded    0.6s 119,084,350 bytes, SplmContainer
+[08:52:19] Nx10Precheck       Running           
+[08:52:21] Nx10Precheck       Succeeded    2.6s NX 10 cannot open the part (error 640150: Not a part file): recovery needed
+[08:52:21] Nx12InspectExport  Running           
+[08:52:38] Nx12InspectExport  Succeeded   16.6s 16 live bodies, Parasolid v27.0 export: bodies 16/16, curves 8/8; last saved by NX 12.0.2.9 at 2026-12-05T11:02:27.0000000Z
+[08:52:38] Nx10Rebuild        Running           
+[08:52:56] Nx10Rebuild        Succeeded   18.4s bodies 16/16, curves 8/8; saved 16,916,480 bytes; NX 10 reopen: 16 bodies, 8 curves
+[08:52:56] Nx10Verify         Running           
+[08:53:00] Nx10Verify         Succeeded    3.9s fresh NX 10 process opened it: 16 measured bodies, 8 curves, units mm
+[08:53:00] ReferenceVerify    Running           
+[08:53:09] ReferenceVerify    Succeeded    9.0s reference opened in NX 10: 16 measured bodies (40 total)
+[08:53:09] CompareGeometry    Running           
+[08:53:09] CompareGeometry    Succeeded    0.0s vs NX 12 source: PASS (16 -> 16 bodies, max vol 2E-10, max bbox 6.1E-13 mm); vs NX 10 reference: PASS (16 -> 16 bodies)
+[08:53:09] CompareProperties  Running           
+[08:53:09] CompareProperties  Succeeded    0.0s bodies 16/16, curves 8/8, part attribute issues 0, layer state mismatches 0, category issues 0
+[08:53:09] FeatureExtract     Running           
+[08:54:38] FeatureExtract     Succeeded   88.2s 9 of 16 live bodies end in supported features (42 features); seeds 9/9; 9 bodies (42 features) scripted for NX 10
+[08:54:38] HybridRebuild      Running           
+           Warning HybridRebuild: step Warning: 8/9 bodies kept their re-created features (39 features, 20 sketches); bodies 16/16; NX 10 reopen ok
+[08:55:07] HybridRebuild      Warning     28.9s 8/9 bodies kept their re-created features (39 features, 20 sketches); bodies 16/16; NX 10 reopen ok
+[08:55:07] HybridVerify       Running           
+[08:55:11] HybridVerify       Succeeded    4.3s fresh NX 10 process opened it: 16 bodies, 280 features, 20 sketches
+[08:55:11] HybridCompare      Running           
+[08:55:11] HybridCompare      Succeeded    0.1s hybrid part accepted: geometry PASS (16/16 bodies vs NX 12; 16/16 bodies vs NX 10), properties PASS; 39 replayable-type features in the saved part (expected at least 39)
+[08:55:11] SourceIntegrity    Running           
+[08:55:11] SourceIntegrity    Succeeded    0.3s original unchanged (SHA-256 AE429135ADB2D646…); reference unchanged
+[08:55:11] Report             Running           
+[08:55:11] Report             Succeeded    0.0s recovery_report.html
+=== 1/11  Succeeded: geometry recovered  (173 s)
+
+=== 2/11  CREATED IN NX 10: D:\NX CONVERTER\phase1\samples\incoming\CREATED IN NX 10.prt
+job 20261206-085511-CREATED_IN_NX_10-59FA
+    D:\NX CONVERTER\jobs\20261206-085511-CREATED_IN_NX_10-59FA
+[08:55:11] Intake             Running           
+           Warning Intake: step Warning: 114,503,680 bytes, OleCompound (OLE container: probably not an NX 12 save)
+[08:55:12] Intake             Warning      0.2s 114,503,680 bytes, OleCompound (OLE container: probably not an NX 12 save)
+[08:55:12] Nx10Precheck       Running           
+[08:55:21] Nx10Precheck       Succeeded    9.1s the part opens in NX 10 as it is: no recovery needed
+[08:55:21] Nx12InspectExport  Skipped           not reached
+[08:55:21] Nx10Rebuild        Skipped           not reached
+[08:55:21] Nx10Verify         Skipped           not reached
+[08:55:21] ReferenceVerify    Skipped           not reached
+[08:55:21] CompareGeometry    Skipped           not reached
+[08:55:21] CompareProperties  Skipped           not reached
+[08:55:21] FeatureExtract     Skipped           not reached
+[08:55:21] HybridRebuild      Skipped           not reached
+[08:55:21] HybridVerify       Skipped           not reached
+[08:55:21] HybridCompare      Skipped           not reached
+[08:55:21] SourceIntegrity    Running           
+[08:55:21] SourceIntegrity    Succeeded    0.2s original unchanged (SHA-256 CD59846ECEF4B474…)
+[08:55:21] Report             Running           
+[08:55:21] Report             Succeeded    0.0s recovery_report.html
+=== 2/11  Succeeded: no recovery needed (opens in NX 10)  (10 s)
+
+=== 3/11  synthetic_nx12: D:\NX CONVERTER\phase1\runs\20261205-171823-synthetic-props\make\synthetic_nx12.prt
+job 20261206-085521-synthetic_nx12-718F
+    D:\NX CONVERTER\jobs\20261206-085521-synthetic_nx12-718F
+[08:55:21] Intake             Running           
+[08:55:21] Intake             Succeeded    0.0s 68,416 bytes, SplmContainer
+[08:55:21] Nx10Precheck       Running           
+[08:55:23] Nx10Precheck       Succeeded    2.1s NX 10 cannot open the part (error 640150: Not a part file): recovery needed
+[08:55:23] Nx12InspectExport  Running           
+[08:55:27] Nx12InspectExport  Succeeded    3.7s 2 live bodies, Parasolid v27.0 export: bodies 2/2, curves 3/3; last saved by NX 12.0.2.9 - External User Function at 2026-12-05T11:48:27.0000000Z
+[08:55:27] Nx10Rebuild        Running           
+[08:55:29] Nx10Rebuild        Succeeded    2.5s bodies 2/2, curves 3/3; saved 64,512 bytes; NX 10 reopen: 2 bodies, 3 curves
+[08:55:29] Nx10Verify         Running           
+[08:55:32] Nx10Verify         Succeeded    2.4s fresh NX 10 process opened it: 2 measured bodies, 3 curves, units mm
+[08:55:32] ReferenceVerify    Skipped           no NX 10 reference given
+[08:55:32] CompareGeometry    Running           
+[08:55:32] CompareGeometry    Succeeded    0.0s vs NX 12 source: PASS (2 -> 2 bodies, max vol 0, max bbox 0 mm)
+[08:55:32] CompareProperties  Running           
+[08:55:32] CompareProperties  Succeeded    0.0s bodies 2/2, curves 3/3, part attribute issues 0, layer state mismatches 0, category issues 0, 1 NX 10 reserved-title renames
+[08:55:32] FeatureExtract     Running           
+[08:55:32] FeatureExtract     Skipped      0.0s no live body ends in features the replay supports (EXTRUDE, UNITE, SUBTRACT, INTERSECT, BLEND, CHAMFER, OFFSET_REGION, Resize Face, DRAFT)
+[08:55:32] HybridRebuild      Skipped           no body has features the replay can re-create
+[08:55:32] HybridVerify       Skipped           no hybrid part
+[08:55:32] HybridCompare      Skipped           no hybrid part was verified
+[08:55:32] SourceIntegrity    Running           
+[08:55:32] SourceIntegrity    Succeeded    0.0s original unchanged (SHA-256 58A8C7A802A0A50B…)
+[08:55:32] Report             Running           
+[08:55:32] Report             Succeeded    0.0s recovery_report.html
+=== 3/11  Succeeded: geometry recovered  (11 s)
+
+=== 4/11  CAP BASE (NX 12 save): D:\NX CONVERTER\phase1\samples\incoming\nx12\CAP BASE.prt
+job 20261206-085532-CAP_BASE-37CF
+    D:\NX CONVERTER\jobs\20261206-085532-CAP_BASE-37CF
+[08:55:32] Intake             Running           
+[08:55:32] Intake             Succeeded    0.0s 7,822,642 bytes, SplmContainer
+[08:55:32] Nx10Precheck       Running           
+[08:55:34] Nx10Precheck       Succeeded    2.1s NX 10 cannot open the part (error 640150: Not a part file): recovery needed
+[08:55:34] Nx12InspectExport  Running           
+[08:55:38] Nx12InspectExport  Succeeded    4.5s 32 live bodies, Parasolid v27.0 export: bodies 32/32, curves 2/2; last saved by NX 12.0.2.9 at 2026-12-06T02:18:18.0000000Z
+[08:55:38] Nx10Rebuild        Running           
+[08:55:43] Nx10Rebuild        Succeeded    4.5s bodies 32/32, curves 2/2; saved 2,359,296 bytes; NX 10 reopen: 32 bodies, 2 curves
+[08:55:43] Nx10Verify         Running           
+[08:55:45] Nx10Verify         Succeeded    2.5s fresh NX 10 process opened it: 32 measured bodies, 2 curves, units mm
+[08:55:45] ReferenceVerify    Running           
+[08:55:48] ReferenceVerify    Succeeded    2.9s reference opened in NX 10: 32 measured bodies (36 total)
+[08:55:48] CompareGeometry    Running           
+[08:55:48] CompareGeometry    Succeeded    0.0s vs NX 12 source: PASS (32 -> 32 bodies, max vol 3.8E-11, max bbox 9.7E-13 mm); vs NX 10 reference: PASS (32 -> 32 bodies)
+[08:55:48] CompareProperties  Running           
+[08:55:48] CompareProperties  Succeeded    0.0s bodies 32/32, curves 2/2, part attribute issues 0, layer state mismatches 0, category issues 0
+[08:55:48] FeatureExtract     Running           
+           Warning FeatureExtract: step Warning: 12 of 32 live bodies end in supported features (34 features); seeds 11/12; 10 bodies (30 features) scripted for NX 10
+[08:55:56] FeatureExtract     Warning      7.6s 12 of 32 live bodies end in supported features (34 features); seeds 11/12; 10 bodies (30 features) scripted for NX 10
+[08:55:56] HybridRebuild      Running           
+[08:56:02] HybridRebuild      Succeeded    5.9s 10/10 bodies kept their re-created features (30 features, 16 sketches); bodies 32/32; NX 10 reopen ok
+[08:56:02] HybridVerify       Running           
+[08:56:05] HybridVerify       Succeeded    2.8s fresh NX 10 process opened it: 32 bodies, 119 features, 16 sketches
+[08:56:05] HybridCompare      Running           
+[08:56:05] HybridCompare      Succeeded    0.0s hybrid part accepted: geometry PASS (32/32 bodies vs NX 12; 32/32 bodies vs NX 10), properties PASS; 30 replayable-type features in the saved part (expected at least 30)
+[08:56:05] SourceIntegrity    Running           
+[08:56:05] SourceIntegrity    Succeeded    0.0s original unchanged (SHA-256 04AE7B234818C702…); reference unchanged
+[08:56:05] Report             Running           
+[08:56:05] Report             Succeeded    0.0s recovery_report.html
+=== 4/11  Succeeded: geometry recovered  (33 s)
+
+=== 5/11  CAP MAIN (NX 12 save): D:\NX CONVERTER\phase1\samples\incoming\nx12\CAP MAIN.prt
+job 20261206-085605-CAP_MAIN-2A17
+    D:\NX CONVERTER\jobs\20261206-085605-CAP_MAIN-2A17
+[08:56:05] Intake             Running           
+[08:56:05] Intake             Succeeded    0.0s 10,946,932 bytes, SplmContainer
+[08:56:05] Nx10Precheck       Running           
+[08:56:07] Nx10Precheck       Succeeded    2.1s NX 10 cannot open the part (error 640150: Not a part file): recovery needed
+[08:56:07] Nx12InspectExport  Running           
+[08:56:56] Nx12InspectExport  Succeeded   48.9s 30 live bodies, Parasolid v27.0 export: bodies 30/30, curves 0/0; last saved by NX 12.0.2.9 at 2026-12-06T02:18:25.0000000Z
+[08:56:56] Nx10Rebuild        Running           
+[08:57:06] Nx10Rebuild        Succeeded   10.2s bodies 30/30, curves 0/0; saved 3,858,432 bytes; NX 10 reopen: 30 bodies, 0 curves
+[08:57:06] Nx10Verify         Running           
+[08:57:54] Nx10Verify         Succeeded   48.2s fresh NX 10 process opened it: 30 measured bodies, 0 curves, units mm
+[08:57:54] ReferenceVerify    Running           
+[08:58:44] ReferenceVerify    Succeeded   49.6s reference opened in NX 10: 30 measured bodies (30 total)
+[08:58:44] CompareGeometry    Running           
+[08:58:44] CompareGeometry    Succeeded    0.0s vs NX 12 source: PASS (30 -> 30 bodies, max vol 4E-08, max bbox 2E-13 mm); vs NX 10 reference: PASS (30 -> 30 bodies)
+[08:58:44] CompareProperties  Running           
+[08:58:44] CompareProperties  Succeeded    0.0s bodies 30/30, curves 0/0, part attribute issues 0, layer state mismatches 0, category issues 0
+[08:58:44] FeatureExtract     Running           
+           Warning FeatureExtract: step Warning: 11 of 30 live bodies end in supported features (28 features); seeds 11/11; 7 bodies (16 features) scripted for NX 10
+[08:59:13] FeatureExtract     Warning     28.8s 11 of 30 live bodies end in supported features (28 features); seeds 11/11; 7 bodies (16 features) scripted for NX 10
+[08:59:13] HybridRebuild      Running           
+[08:59:49] HybridRebuild      Succeeded   36.0s 7/7 bodies kept their re-created features (16 features, 8 sketches); bodies 30/30; NX 10 reopen ok
+[08:59:49] HybridVerify       Running           
+[09:00:38] HybridVerify       Succeeded   49.4s fresh NX 10 process opened it: 30 bodies, 70 features, 8 sketches
+[09:00:38] HybridCompare      Running           
+[09:00:38] HybridCompare      Succeeded    0.0s hybrid part accepted: geometry PASS (30/30 bodies vs NX 12; 30/30 bodies vs NX 10), properties PASS; 16 replayable-type features in the saved part (expected at least 16)
+[09:00:38] SourceIntegrity    Running           
+[09:00:38] SourceIntegrity    Succeeded    0.0s original unchanged (SHA-256 D7C7E2BABF9C86A3…); reference unchanged
+[09:00:38] Report             Running           
+[09:00:38] Report             Succeeded    0.0s recovery_report.html
+=== 5/11  Succeeded: geometry recovered  (274 s)
+
+=== 6/11  DABO (NX 12 save): D:\NX CONVERTER\phase1\samples\incoming\nx12\DABO.prt
+job 20261206-090038-DABO-CE5E
+    D:\NX CONVERTER\jobs\20261206-090038-DABO-CE5E
+[09:00:38] Intake             Running           
+[09:00:38] Intake             Succeeded    0.2s 43,142,207 bytes, SplmContainer
+[09:00:38] Nx10Precheck       Running           
+[09:00:41] Nx10Precheck       Succeeded    2.2s NX 10 cannot open the part (error 640150: Not a part file): recovery needed
+[09:00:41] Nx12InspectExport  Running           
+[09:04:13] Nx12InspectExport  Succeeded  212.2s 15 live bodies, Parasolid v27.0 export: bodies 15/15, curves 1/1; last saved by NX 12.0.2.9 at 2026-12-06T02:18:56.0000000Z
+[09:04:13] Nx10Rebuild        Running           
+[09:04:57] Nx10Rebuild        Succeeded   44.2s bodies 15/15, curves 1/1; saved 13,266,944 bytes; NX 10 reopen: 15 bodies, 1 curves
+[09:04:57] Nx10Verify         Running           
+[09:08:29] Nx10Verify         Succeeded  212.4s fresh NX 10 process opened it: 15 measured bodies, 1 curves, units mm
+[09:08:29] ReferenceVerify    Running           
+[09:12:07] ReferenceVerify    Succeeded  217.3s reference opened in NX 10: 15 measured bodies (15 total)
+[09:12:07] CompareGeometry    Running           
+           Warning CompareGeometry: step Warning: vs NX 12 source: FAIL (15 -> 15 bodies, max vol 1.3E-05, max bbox 3.4E-13 mm); vs NX 10 reference: FAIL (15 -> 15 bodies)
+[09:12:07] CompareGeometry    Warning      0.0s vs NX 12 source: FAIL (15 -> 15 bodies, max vol 1.3E-05, max bbox 3.4E-13 mm); vs NX 10 reference: FAIL (15 -> 15 bodies)
+[09:12:07] CompareProperties  Running           
+[09:12:07] CompareProperties  Succeeded    0.0s bodies 15/15, curves 1/1, part attribute issues 0, layer state mismatches 0, category issues 0
+[09:12:07] FeatureExtract     Skipped           the primary geometry part did not pass
+[09:12:07] HybridRebuild      Skipped           the primary geometry part did not pass
+[09:12:07] HybridVerify       Skipped           the primary geometry part did not pass
+[09:12:07] HybridCompare      Skipped           the primary geometry part did not pass
+[09:12:07] SourceIntegrity    Running           
+[09:12:07] SourceIntegrity    Succeeded    0.1s original unchanged (SHA-256 2048BF0E70917559…); reference unchanged
+[09:12:07] Report             Running           
+[09:12:07] Report             Succeeded    0.0s recovery_report.html
+=== 6/11  Failed: recovery failed  (689 s)
+
+=== 7/11  RING (NX 12 save): D:\NX CONVERTER\phase1\samples\incoming\nx12\RING.prt
+job 20261206-091207-RING-CBA2
+    D:\NX CONVERTER\jobs\20261206-091207-RING-CBA2
+[09:12:07] Intake             Running           
+[09:12:07] Intake             Succeeded    0.0s 11,514,870 bytes, SplmContainer
+[09:12:07] Nx10Precheck       Running           
+[09:12:09] Nx10Precheck       Succeeded    2.1s NX 10 cannot open the part (error 640150: Not a part file): recovery needed
+[09:12:09] Nx12InspectExport  Running           
+[09:12:16] Nx12InspectExport  Succeeded    7.0s 27 live bodies, Parasolid v27.0 export: bodies 27/27, curves 0/0; last saved by NX 12.0.2.9 at 2026-12-06T02:18:39.0000000Z
+[09:12:16] Nx10Rebuild        Running           
+[09:12:22] Nx10Rebuild        Succeeded    6.0s bodies 27/27, curves 0/0; saved 3,055,616 bytes; NX 10 reopen: 27 bodies, 0 curves
+[09:12:22] Nx10Verify         Running           
+[09:12:27] Nx10Verify         Succeeded    5.0s fresh NX 10 process opened it: 27 measured bodies, 0 curves, units mm
+[09:12:27] ReferenceVerify    Running           
+[09:12:33] ReferenceVerify    Succeeded    5.5s reference opened in NX 10: 27 measured bodies (28 total)
+[09:12:33] CompareGeometry    Running           
+[09:12:33] CompareGeometry    Succeeded    0.0s vs NX 12 source: PASS (27 -> 27 bodies, max vol 3.3E-09, max bbox 4.3E-13 mm); vs NX 10 reference: PASS (27 -> 27 bodies)
+[09:12:33] CompareProperties  Running           
+[09:12:33] CompareProperties  Succeeded    0.0s bodies 27/27, curves 0/0, part attribute issues 0, layer state mismatches 0, category issues 0
+[09:12:33] FeatureExtract     Running           
+           Warning FeatureExtract: step Warning: 16 of 27 live bodies end in supported features (38 features); seeds 16/16; 14 bodies (32 features) scripted for NX 10
+[09:12:42] FeatureExtract     Warning      9.0s 16 of 27 live bodies end in supported features (38 features); seeds 16/16; 14 bodies (32 features) scripted for NX 10
+[09:12:42] HybridRebuild      Running           
+           Warning HybridRebuild: step Warning: 13/14 bodies kept their re-created features (30 features, 15 sketches); bodies 27/27; NX 10 reopen ok
+[09:12:50] HybridRebuild      Warning      8.9s 13/14 bodies kept their re-created features (30 features, 15 sketches); bodies 27/27; NX 10 reopen ok
+[09:12:50] HybridVerify       Running           
+[09:12:56] HybridVerify       Succeeded    5.2s fresh NX 10 process opened it: 27 bodies, 110 features, 15 sketches
+[09:12:56] HybridCompare      Running           
+[09:12:56] HybridCompare      Succeeded    0.0s hybrid part accepted: geometry PASS (27/27 bodies vs NX 12; 27/27 bodies vs NX 10), properties PASS; 30 replayable-type features in the saved part (expected at least 30)
+[09:12:56] SourceIntegrity    Running           
+[09:12:56] SourceIntegrity    Succeeded    0.0s original unchanged (SHA-256 C65B25FCECDB7FDA…); reference unchanged
+[09:12:56] Report             Running           
+[09:12:56] Report             Succeeded    0.0s recovery_report.html
+=== 7/11  Succeeded: geometry recovered  (49 s)
+
+=== 8/11  CAP BASE (NX 10 original): D:\NX CONVERTER\phase1\samples\incoming\nx10\CAP BASE.prt
+job 20261206-091256-CAP_BASE-D0EF
+    D:\NX CONVERTER\jobs\20261206-091256-CAP_BASE-D0EF
+[09:12:56] Intake             Running           
+           Warning Intake: step Warning: 7,426,048 bytes, OleCompound (OLE container: probably not an NX 12 save)
+[09:12:56] Intake             Warning      0.0s 7,426,048 bytes, OleCompound (OLE container: probably not an NX 12 save)
+[09:12:56] Nx10Precheck       Running           
+[09:12:59] Nx10Precheck       Succeeded    2.9s the part opens in NX 10 as it is: no recovery needed
+[09:12:59] Nx12InspectExport  Skipped           not reached
+[09:12:59] Nx10Rebuild        Skipped           not reached
+[09:12:59] Nx10Verify         Skipped           not reached
+[09:12:59] ReferenceVerify    Skipped           not reached
+[09:12:59] CompareGeometry    Skipped           not reached
+[09:12:59] CompareProperties  Skipped           not reached
+[09:12:59] FeatureExtract     Skipped           not reached
+[09:12:59] HybridRebuild      Skipped           not reached
+[09:12:59] HybridVerify       Skipped           not reached
+[09:12:59] HybridCompare      Skipped           not reached
+[09:12:59] SourceIntegrity    Running           
+[09:12:59] SourceIntegrity    Succeeded    0.0s original unchanged (SHA-256 01183964BE919EB1…)
+[09:12:59] Report             Running           
+[09:12:59] Report             Succeeded    0.0s recovery_report.html
+=== 8/11  Succeeded: no recovery needed (opens in NX 10)  (3 s)
+
+=== 9/11  CAP MAIN (NX 10 original): D:\NX CONVERTER\phase1\samples\incoming\nx10\CAP MAIN.prt
+job 20261206-091259-CAP_MAIN-FC3B
+    D:\NX CONVERTER\jobs\20261206-091259-CAP_MAIN-FC3B
+[09:12:59] Intake             Running           
+           Warning Intake: step Warning: 9,949,184 bytes, OleCompound (OLE container: probably not an NX 12 save)
+[09:12:59] Intake             Warning      0.0s 9,949,184 bytes, OleCompound (OLE container: probably not an NX 12 save)
+[09:12:59] Nx10Precheck       Running           
+[09:13:49] Nx10Precheck       Succeeded   50.3s the part opens in NX 10 as it is: no recovery needed
+[09:13:49] Nx12InspectExport  Skipped           not reached
+[09:13:49] Nx10Rebuild        Skipped           not reached
+[09:13:49] Nx10Verify         Skipped           not reached
+[09:13:49] ReferenceVerify    Skipped           not reached
+[09:13:49] CompareGeometry    Skipped           not reached
+[09:13:49] CompareProperties  Skipped           not reached
+[09:13:49] FeatureExtract     Skipped           not reached
+[09:13:49] HybridRebuild      Skipped           not reached
+[09:13:49] HybridVerify       Skipped           not reached
+[09:13:49] HybridCompare      Skipped           not reached
+[09:13:49] SourceIntegrity    Running           
+[09:13:49] SourceIntegrity    Succeeded    0.0s original unchanged (SHA-256 484DB00B23068A5C…)
+[09:13:49] Report             Running           
+[09:13:49] Report             Succeeded    0.0s recovery_report.html
+=== 9/11  Succeeded: no recovery needed (opens in NX 10)  (50 s)
+
+=== 10/11  DABO (NX 10 original): D:\NX CONVERTER\phase1\samples\incoming\nx10\DABO.prt
+job 20261206-091349-DABO-94DD
+    D:\NX CONVERTER\jobs\20261206-091349-DABO-94DD
+[09:13:49] Intake             Running           
+           Warning Intake: step Warning: 40,230,912 bytes, OleCompound (OLE container: probably not an NX 12 save)
+[09:13:49] Intake             Warning      0.1s 40,230,912 bytes, OleCompound (OLE container: probably not an NX 12 save)
+[09:13:49] Nx10Precheck       Running           
+[09:17:28] Nx10Precheck       Succeeded  219.3s the part opens in NX 10 as it is: no recovery needed
+[09:17:28] Nx12InspectExport  Skipped           not reached
+[09:17:28] Nx10Rebuild        Skipped           not reached
+[09:17:28] Nx10Verify         Skipped           not reached
+[09:17:28] ReferenceVerify    Skipped           not reached
+[09:17:28] CompareGeometry    Skipped           not reached
+[09:17:28] CompareProperties  Skipped           not reached
+[09:17:28] FeatureExtract     Skipped           not reached
+[09:17:28] HybridRebuild      Skipped           not reached
+[09:17:28] HybridVerify       Skipped           not reached
+[09:17:29] HybridCompare      Skipped           not reached
+[09:17:29] SourceIntegrity    Running           
+[09:17:29] SourceIntegrity    Succeeded    0.1s original unchanged (SHA-256 D25D7C2B3337D509…)
+[09:17:29] Report             Running           
+[09:17:29] Report             Succeeded    0.0s recovery_report.html
+=== 10/11  Succeeded: no recovery needed (opens in NX 10)  (219 s)
+
+=== 11/11  RING (NX 10 original): D:\NX CONVERTER\phase1\samples\incoming\nx10\RING.prt
+job 20261206-091729-RING-D166
+    D:\NX CONVERTER\jobs\20261206-091729-RING-D166
+[09:17:29] Intake             Running           
+           Warning Intake: step Warning: 10,866,688 bytes, OleCompound (OLE container: probably not an NX 12 save)
+[09:17:29] Intake             Warning      0.0s 10,866,688 bytes, OleCompound (OLE container: probably not an NX 12 save)
+[09:17:29] Nx10Precheck       Running           
+[09:17:34] Nx10Precheck       Succeeded    5.7s the part opens in NX 10 as it is: no recovery needed
+[09:17:34] Nx12InspectExport  Skipped           not reached
+[09:17:34] Nx10Rebuild        Skipped           not reached
+[09:17:34] Nx10Verify         Skipped           not reached
+[09:17:34] ReferenceVerify    Skipped           not reached
+[09:17:34] CompareGeometry    Skipped           not reached
+[09:17:34] CompareProperties  Skipped           not reached
+[09:17:34] FeatureExtract     Skipped           not reached
+[09:17:34] HybridRebuild      Skipped           not reached
+[09:17:34] HybridVerify       Skipped           not reached
+[09:17:34] HybridCompare      Skipped           not reached
+[09:17:34] SourceIntegrity    Running           
+[09:17:34] SourceIntegrity    Succeeded    0.0s original unchanged (SHA-256 38E67CB7D4728C05…)
+[09:17:34] Report             Running           
+[09:17:34] Report             Succeeded    0.0s recovery_report.html
+=== 11/11  Succeeded: no recovery needed (opens in NX 10)  (6 s)
+
+  1  PASS       Succeeded: geometry recovered  CREATED IN NX 10 SAVE IN NX 12.prt
+  2  PASS       Succeeded: no recovery needed (opens in NX 10)  CREATED IN NX 10.prt
+  3  PASS       Succeeded: geometry recovered  synthetic_nx12.prt
+  4  PASS       Succeeded: geometry recovered  CAP BASE.prt
+  5  PASS       Succeeded: geometry recovered  CAP MAIN.prt
+  6  PASS       Failed: recovery failed  DABO.prt
+  7  PASS       Succeeded: geometry recovered  RING.prt
+  8  PASS       Succeeded: no recovery needed (opens in NX 10)  CAP BASE.prt
+  9  PASS       Succeeded: no recovery needed (opens in NX 10)  CAP MAIN.prt
+ 10  PASS       Succeeded: no recovery needed (opens in NX 10)  DABO.prt
+ 11  PASS       Succeeded: no recovery needed (opens in NX 10)  RING.prt
+report: D:\NX CONVERTER\jobs\batches\20261206-085218-regression-3D5C\batch_report.html
+csv:    D:\NX CONVERTER\jobs\batches\20261206-085218-regression-3D5C\batch_summary.csv
+exit 0

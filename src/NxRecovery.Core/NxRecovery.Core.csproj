@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>NxRecovery.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NxRecovery.Contracts\NxRecovery.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.11" />
+  </ItemGroup>
+
+  <!-- The journals NX runs are shipped next to the app, from the adapter projects that compile-check them. -->
+  <ItemGroup>
+    <Content Include="..\Adapters\NxRecovery.Nx12Adapter\Journals\*.cs" LinkBase="journals\nx12" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\Adapters\NxRecovery.Nx10Adapter\Journals\*.cs" LinkBase="journals\nx10" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="NxRecovery.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "name": "corpus v2 (11 parts), tool 0.6.1 baseline",
+  "cases": [
+    {
+      "name": "CREATED IN NX 10 SAVE IN NX 12",
+      "source": "D:\\NX CONVERTER\\phase1\\samples\\incoming\\CREATED IN NX 10 SAVE IN NX 12.prt",
+      "reference": "D:\\NX CONVERTER\\phase1\\samples\\incoming\\CREATED IN NX 10.prt",
+      "sha256": "AE429135ADB2D646FE9E5BAE665A9A9AC01152DA52AD75501F18FCAB3C4E11C6",
+      "expect": {
+        "verdict": "GeometryRecovered",
+        "sourceBodies": 16,
+        "recoveredBodies": 16,
+        "geometryPass": true,
+        "propertiesPass": true,
+        "hybridAccepted": true,
+        "minHybridFeatures": 39
+      },
+      "baseline": "job 20261206-144041-CREATED_IN_NX_10_SAVE_IN_NX_12-0CA3 (tool 0.6.1)"
+    },
+    {
+      "name": "CREATED IN NX 10",
+      "source": "D:\\NX CONVERTER\\phase1\\samples\\incoming\\CREATED IN NX 10.prt",
+      "reference": null,
+      "sha256": "CD59846ECEF4B4744BF4CD38CFD036767B748DEF7EBBCF0DBB3E5776582F6826",
+      "expect": {
+        "verdict": "NoRecoveryNeeded",
+        "sourceBodies": null,
+        "recoveredBodies": null,
+        "geometryPass": null,
+        "propertiesPass": null,
+        "hybridAccepted": null,
+        "minHybridFeatures": null
+      },
+      "baseline": "job 20261206-144355-CREATED_IN_NX_10-3063 (tool 0.6.1)"
+    },
+    {
+      "name": "synthetic_nx12",
+      "source": "D:\\NX CONVERTER\\phase1\\runs\\20261205-171823-synthetic-props\\make\\synthetic_nx12.prt",
+      "reference": null,
+      "sha256": "58A8C7A802A0A50B493210E618ACC0B0D73A3D979E2F4AC1DF3478588278DA69",
+      "expect": {
+        "verdict": "GeometryRecovered",
+        "sourceBodies": 2,
+        "recoveredBodies": 2,
+        "geometryPass": true,
+        "propertiesPass": true,
+        "hybridAccepted": false,
+        "minHybridFeatures": null
+      },
+      "baseline": "job 20261206-144404-synthetic_nx12-EBC0 (tool 0.6.1)"
+    },
+    {
+      "name": "CAP BASE (NX 12 save)",
+      "source": "D:\\NX CONVERTER\\phase1\\samples\\incoming\\nx12\\CAP BASE.prt",
+      "reference": "D:\\NX CONVERTER\\phase1\\samples\\incoming\\nx10\\CAP BASE.prt",
+      "sha256": "04AE7B234818C702B98F9AD457AAB9CD0E3EB1078591483FC67F51136640705C",
+      "expect": {
+        "verdict": "GeometryRecovered",
+        "sourceBodies": 32,
+        "recoveredBodies": 32,
+        "geometryPass": true,
+        "propertiesPass": true,
+        "hybridAccepted": true,
+        "minHybridFeatures": 30
+      },
+      "baseline": "job 20261206-144415-CAP_BASE-9371 (tool 0.6.1)"
+    },
+    {
+      "name": "CAP MAIN (NX 12 save)",
+      "source": "D:\\NX CONVERTER\\phase1\\samples\\incoming\\nx12\\CAP MAIN.prt",
+      "reference": "D:\\NX CONVERTER\\phase1\\samples\\incoming\\nx10\\CAP MAIN.prt",
+      "sha256": "D7C7E2BABF9C86A3E36DA005007928CCE454DA26FC3AB3A10BE7A9122DAD0532",
+      "expect": {
+        "verdict": "GeometryRecovered",
+        "sourceBodies": 30,
+        "recoveredBodies": 30,
+        "geometryPass": true,
+        "propertiesPass": true,
+        "hybridAccepted": true,
+        "minHybridFeatures": 16
+      },
+      "baseline": "job 20261206-144448-CAP_MAIN-E4D4 (tool 0.6.1)"
+    },
+    {
+      "name": "DABO (NX 12 save)",
+      "source": "D:\\NX CONVERTER\\phase1\\samples\\incoming\\nx12\\DABO.prt",
+      "reference": "D:\\NX CONVERTER\\phase1\\samples\\incoming\\nx10\\DABO.prt",
+      "sha256": "2048BF0E709175591B964EA83395FC786F4E7C22E61C657C9E096BB9C4E01D7E",
+      "expect": {
+        "verdict": "GeometryRecoveredWithWarnings",
+        "sourceBodies": 15,
+        "recoveredBodies": 15,
+        "geometryPass": true,
+        "propertiesPass": true,
+        "hybridAccepted": true,
+        "minHybridFeatures": 1
+      },
+      "baseline": "job 20261206-144919-DABO-1506 (tool 0.6.1). Body 2 passes only on the control measurement (direct volume difference 1.26e-5; after the same NX 10 transfer the original and recovered bodies agree to 4e-15), hence 'with warnings'."
+    },
+    {
+      "name": "RING (NX 12 save)",
+      "source": "D:\\NX CONVERTER\\phase1\\samples\\incoming\\nx12\\RING.prt",
+      "reference": "D:\\NX CONVERTER\\phase1\\samples\\incoming\\nx10\\RING.prt",
+      "sha256": "C65B25FCECDB7FDA2C066783B933F349AB948E5F7C29E63E6BCA71DF64000942",
+      "expect": {
+        "verdict": "GeometryRecovered",
+        "sourceBodies": 27,
+        "recoveredBodies": 27,
+        "geometryPass": true,
+        "propertiesPass": true,
+        "hybridAccepted": true,
+        "minHybridFeatures": 30
+      },
+      "baseline": "job 20261206-150834-RING-E28A (tool 0.6.1)"
+    },
+    {
+      "name": "CAP BASE (NX 10 original)",
+      "source": "D:\\NX CONVERTER\\phase1\\samples\\incoming\\nx10\\CAP BASE.prt",
+      "reference": null,
+      "sha256": "01183964BE919EB1E317F78409D93EB73BA5FBB471BB1074D48B5C2C50555402",
+      "expect": {
+        "verdict": "NoRecoveryNeeded",
+        "sourceBodies": null,
+        "recoveredBodies": null,
+        "geometryPass": null,
+        "propertiesPass": null,
+        "hybridAccepted": null,
+        "minHybridFeatures": null
+      },
+      "baseline": "job 20261206-150923-CAP_BASE-9E1D (tool 0.6.1)"
+    },
+    {
+      "name": "CAP MAIN (NX 10 original)",
+      "source": "D:\\NX CONVERTER\\phase1\\samples\\incoming\\nx10\\CAP MAIN.prt",
+      "reference": null,
+      "sha256": "484DB00B23068A5C849486473F72F503CA8979A6DBE4FF4630339E918B8600CC",
+      "expect": {
+        "verdict": "NoRecoveryNeeded",
+        "sourceBodies": null,
+        "recoveredBodies": null,
+        "geometryPass": null,
+        "propertiesPass": null,
+        "hybridAccepted": null,
+        "minHybridFeatures": null
+      },
+      "baseline": "job 20261206-150926-CAP_MAIN-3A8E (tool 0.6.1)"
+    },
+    {
+      "name": "DABO (NX 10 original)",
+      "source": "D:\\NX CONVERTER\\phase1\\samples\\incoming\\nx10\\DABO.prt",
+      "reference": null,
+      "sha256": "D25D7C2B3337D509884467B6980897D8ACDB553F9B67C20363088C62CA0FF806",
+      "expect": {
+        "verdict": "NoRecoveryNeeded",
+        "sourceBodies": null,
+        "recoveredBodies": null,
+        "geometryPass": null,
+        "propertiesPass": null,
+        "hybridAccepted": null,
+        "minHybridFeatures": null
+      },
+      "baseline": "job 20261206-151015-DABO-2E24 (tool 0.6.1)"
+    },
+    {
+      "name": "RING (NX 10 original)",
+      "source": "D:\\NX CONVERTER\\phase1\\samples\\incoming\\nx10\\RING.prt",
+      "reference": null,
+      "sha256": "38E67CB7D4728C05D445912A2C8528E2A101BDF5022718A59E73E1B586D9A8FB",
+      "expect": {
+        "verdict": "NoRecoveryNeeded",
+        "sourceBodies": null,
+        "recoveredBodies": null,
+        "geometryPass": null,
+        "propertiesPass": null,
+        "hybridAccepted": null,
+        "minHybridFeatures": null
+      },
+      "baseline": "job 20261206-151351-RING-9F8A (tool 0.6.1)"
+    }
+  ]
+}

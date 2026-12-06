@@ -1,0 +1,289 @@
+﻿<Window x:Class="NxRecovery.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="NX Version Recovery Engine: NX 12 → NX 10 geometry recovery"
+        Width="1280" Height="860" MinWidth="980" MinHeight="640"
+        WindowStartupLocation="CenterScreen" AllowDrop="True"
+        Background="#F6F8FA" FontFamily="Segoe UI" FontSize="13">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="12,4"/>
+            <Setter Property="Margin" Value="6,0,0,0"/>
+            <Setter Property="MinWidth" Value="80"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="4,3"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#D0D7DE"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+        <Style x:Key="Caption" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#57606A"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+        <Style x:Key="StatusCell" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Status}" Value="Succeeded"><Setter Property="Foreground" Value="#1A7F37"/></DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="Warning"><Setter Property="Foreground" Value="#9A6700"/></DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="Failed"><Setter Property="Foreground" Value="#CF222E"/></DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="Running"><Setter Property="Foreground" Value="#0969DA"/></DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="Skipped"><Setter Property="Foreground" Value="#8C959F"/></DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="Pending"><Setter Property="Foreground" Value="#8C959F"/></DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="Banner" TargetType="Border">
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+            <Setter Property="Background" Value="#EAEEF2"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding VerdictKind}" Value="ok"><Setter Property="Background" Value="#DAFBE1"/></DataTrigger>
+                <DataTrigger Binding="{Binding VerdictKind}" Value="warn"><Setter Property="Background" Value="#FFF8C5"/></DataTrigger>
+                <DataTrigger Binding="{Binding VerdictKind}" Value="fail"><Setter Property="Background" Value="#FFEBE9"/></DataTrigger>
+                <DataTrigger Binding="{Binding VerdictKind}" Value="running"><Setter Property="Background" Value="#DDF4FF"/></DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <BooleanToVisibilityConverter x:Key="B2V"/>
+    </Window.Resources>
+
+    <DockPanel Margin="12">
+        <!-- status bar -->
+        <Border DockPanel.Dock="Bottom" Padding="4,6,4,0">
+            <TextBlock Text="{Binding StatusText}" Foreground="#57606A"/>
+        </Border>
+
+        <!-- environment -->
+        <Border DockPanel.Dock="Top" Style="{StaticResource Card}">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Content="Re-detect" Click="Redetect_Click" VerticalAlignment="Top" IsEnabled="{Binding Idle}"/>
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Caption}" Text="Environment (each NX runs in its own process with a clean environment)"/>
+                    <ItemsControl ItemsSource="{Binding Environment}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Margin="0,1">
+                                    <TextBlock Text="{Binding Name}" Width="80" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding Value}" TextTrimming="CharacterEllipsis"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- inputs -->
+        <Border DockPanel.Dock="Top" Style="{StaticResource Card}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="NX 12-saved part (read only):" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding SourcePath, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding Idle}" ToolTip="Drag a .prt file onto the window, or browse. The file is never modified."/>
+                <StackPanel Grid.Row="0" Grid.Column="2" Orientation="Horizontal">
+                    <Button Content="Browse…" Click="BrowseSource_Click" IsEnabled="{Binding Idle}"/>
+                </StackPanel>
+
+                <TextBlock Grid.Row="1" Text="Original NX 10 part (optional):" VerticalAlignment="Center" Margin="0,8,0,0"/>
+                <TextBox Grid.Row="1" Grid.Column="1" Margin="0,8,0,0" Text="{Binding ReferencePath, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding Idle}" ToolTip="If you still have an NX 10 version of the part, it is used only to validate the recovered geometry."/>
+                <StackPanel Grid.Row="1" Grid.Column="2" Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button Content="Browse…" Click="BrowseReference_Click" IsEnabled="{Binding Idle}"/>
+                    <Button Content="Clear" Click="ClearReference_Click" IsEnabled="{Binding Idle}" MinWidth="60"/>
+                </StackPanel>
+
+                <TextBlock Grid.Row="2" Text="Jobs folder:" VerticalAlignment="Center" Margin="0,8,0,0"/>
+                <TextBox Grid.Row="2" Grid.Column="1" Margin="0,8,0,0" Text="{Binding JobsRoot}" IsEnabled="{Binding Idle}"/>
+                <StackPanel Grid.Row="2" Grid.Column="2" Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button Content="Browse…" Click="BrowseJobs_Click" IsEnabled="{Binding Idle}"/>
+                </StackPanel>
+
+                <DockPanel Grid.Row="3" Grid.ColumnSpan="3" Margin="0,10,0,0">
+                    <CheckBox DockPanel.Dock="Left" VerticalAlignment="Center" IsChecked="{Binding Precheck}" IsEnabled="{Binding Idle}"
+                              Content="First test whether NX 10 can already open the part"/>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="Recover geometry" FontWeight="SemiBold" Click="Run_Click" IsEnabled="{Binding CanRun}" MinWidth="150" Padding="16,6"/>
+                        <Button Content="Cancel" Click="Cancel_Click" IsEnabled="{Binding Busy}" Padding="16,6"/>
+                    </StackPanel>
+                </DockPanel>
+            </Grid>
+        </Border>
+
+        <!-- body -->
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="6"/>
+                <RowDefinition Height="230"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="5*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="6*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- steps -->
+            <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource Card}" Margin="0">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Caption}" Text="Steps"/>
+                    <DataGrid ItemsSource="{Binding Steps}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#EAEEF2" BorderThickness="0" Background="White"
+                              RowHeaderWidth="0" CanUserSortColumns="False" SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Step" Binding="{Binding Title}" Width="2*"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="80" ElementStyle="{StaticResource StatusCell}"/>
+                            <DataGridTextColumn Header="Time" Binding="{Binding Seconds}" Width="60"/>
+                        </DataGrid.Columns>
+                        <DataGrid.RowDetailsTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Message}" TextWrapping="Wrap" Foreground="#57606A" Margin="8,0,8,4" FontSize="12"/>
+                            </DataTemplate>
+                        </DataGrid.RowDetailsTemplate>
+                        <DataGrid.RowDetailsVisibilityMode>Visible</DataGrid.RowDetailsVisibilityMode>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+
+            <!-- result -->
+            <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource Card}" Margin="0">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Caption}" Text="Result"/>
+                    <Border DockPanel.Dock="Top" Style="{StaticResource Banner}">
+                        <StackPanel>
+                            <TextBlock x:Name="VerdictText" Text="{Binding Verdict}" FontSize="16" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                        <Button Content="Open report" Click="OpenReport_Click" IsEnabled="{Binding HasReport}"/>
+                        <Button Content="Show output part" Click="ShowOutput_Click" IsEnabled="{Binding HasOutput}"/>
+                        <Button Content="Open job folder" Click="OpenJob_Click" IsEnabled="{Binding HasJob}"/>
+                    </StackPanel>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <ItemsControl ItemsSource="{Binding ResultRows}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="0,0,0,6">
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding Value}" TextWrapping="Wrap" Foreground="#24292F"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="Not recovered / not carried" FontWeight="SemiBold" Margin="0,6,0,2"/>
+                            <ItemsControl ItemsSource="{Binding NotRecovered}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock TextWrapping="Wrap" Margin="0,1" ToolTip="{Binding Detail}">
+                                            <Run Text="•"/> <Run Text="{Binding Category, Mode=OneWay}" FontWeight="SemiBold"/> <Run Text="{Binding Count, Mode=OneWay, StringFormat=({0})}"/>
+                                            <Run Text="{Binding Detail, Mode=OneWay}" Foreground="#57606A"/>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <ItemsControl ItemsSource="{Binding Warnings}" Margin="0,6,0,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding StringFormat=⚠ {0}}" TextWrapping="Wrap" Foreground="#9A6700" Margin="0,1"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <GridSplitter Grid.Row="1" Grid.ColumnSpan="3" Height="6" HorizontalAlignment="Stretch" Background="Transparent"/>
+
+            <!-- log + history -->
+            <TabControl Grid.Row="2" Grid.ColumnSpan="3">
+                <TabItem Header="Operation log">
+                    <DataGrid x:Name="LogGrid" ItemsSource="{Binding Log}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
+                              GridLinesVisibility="None" BorderThickness="0" RowHeaderWidth="0" FontFamily="Consolas" FontSize="12">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Time" Binding="{Binding Time}" Width="70"/>
+                            <DataGridTextColumn Header="Level" Binding="{Binding Level}" Width="70"/>
+                            <DataGridTextColumn Header="Step" Binding="{Binding Step}" Width="140"/>
+                            <DataGridTextColumn Header="Message" Binding="{Binding Message}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </TabItem>
+                <TabItem Header="Batch" x:Name="BatchTab">
+                    <DockPanel Margin="6">
+                        <Grid DockPanel.Dock="Top">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Folder of parts, or list file:" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,8,0"/>
+                            <TextBox x:Name="BatchInputBox" Grid.Column="1" Text="{Binding BatchInput, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding Idle}"
+                                     ToolTip="A folder: every .prt in it is recovered. A list file (.tsv/.txt): one part per line, 'source' or 'source&lt;TAB&gt;original NX 10 reference'. Files are only read."/>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                <Button Content="Folder…" Click="BrowseBatchFolder_Click" IsEnabled="{Binding Idle}"/>
+                                <Button Content="List…" Click="BrowseBatchList_Click" IsEnabled="{Binding Idle}"/>
+                            </StackPanel>
+                        </Grid>
+                        <DockPanel DockPanel.Dock="Top" Margin="0,6,0,6">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <Button x:Name="RunBatchButton" Content="Run batch" FontWeight="SemiBold" Click="RunBatch_Click" IsEnabled="{Binding CanRunBatch}" MinWidth="110"/>
+                                <Button Content="Cancel" Click="Cancel_Click" IsEnabled="{Binding Busy}"/>
+                                <Button Content="Batch report" Click="OpenBatchReport_Click" IsEnabled="{Binding HasBatchReport}"/>
+                            </StackPanel>
+                            <CheckBox VerticalAlignment="Center" IsChecked="{Binding BatchRecursive}" IsEnabled="{Binding Idle}" Content="Include subfolders" Margin="0,0,14,0"/>
+                            <CheckBox x:Name="BatchForceBox" VerticalAlignment="Center" IsChecked="{Binding BatchForce}" IsEnabled="{Binding Idle}" Content="Re-run parts this version already recovered"/>
+                            <TextBlock x:Name="BatchStateText" Text="{Binding BatchState}" Foreground="#57606A" VerticalAlignment="Center" Margin="14,0,0,0" TextTrimming="CharacterEllipsis"/>
+                        </DockPanel>
+                        <DataGrid x:Name="BatchGrid" ItemsSource="{Binding BatchRows}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
+                                  GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#EAEEF2" BorderThickness="0" RowHeaderWidth="0"
+                                  MouseDoubleClick="BatchRow_DoubleClick" ToolTip="Double-click a part to open its job report (or its folder).">
+                            <DataGrid.RowStyle>
+                                <Style TargetType="DataGridRow">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Kind}" Value="running"><Setter Property="Background" Value="#DDF4FF"/></DataTrigger>
+                                        <DataTrigger Binding="{Binding Kind}" Value="ok"><Setter Property="Background" Value="#F0FBF3"/></DataTrigger>
+                                        <DataTrigger Binding="{Binding Kind}" Value="warn"><Setter Property="Background" Value="#FFF8C5"/></DataTrigger>
+                                        <DataTrigger Binding="{Binding Kind}" Value="fail"><Setter Property="Background" Value="#FFEBE9"/></DataTrigger>
+                                        <DataTrigger Binding="{Binding Kind}" Value="skip"><Setter Property="Foreground" Value="#6E7781"/></DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGrid.RowStyle>
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="#" Binding="{Binding Index}" Width="36"/>
+                                <DataGridTextColumn Header="Part" Binding="{Binding Part}" Width="3*"/>
+                                <DataGridTextColumn Header="Result" Binding="{Binding Result}" Width="3*"/>
+                                <DataGridTextColumn Header="Hybrid" Binding="{Binding Hybrid}" Width="100"/>
+                                <DataGridTextColumn Header="Time" Binding="{Binding Time}" Width="60"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </TabItem>
+                <TabItem Header="Job history">
+                    <DataGrid ItemsSource="{Binding History}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#EAEEF2" BorderThickness="0" RowHeaderWidth="0"
+                              MouseDoubleClick="History_DoubleClick" ToolTip="Double-click a job to open its report (or its folder).">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Created" Binding="{Binding CreatedUtc.LocalDateTime, StringFormat=yyyy-MM-dd HH:mm}" Width="120"/>
+                            <DataGridTextColumn Header="Verdict" Binding="{Binding Verdict}" Width="220"/>
+                            <DataGridTextColumn Header="Source" Binding="{Binding SourcePath}" Width="2*"/>
+                            <DataGridTextColumn Header="Summary" Binding="{Binding Summary}" Width="3*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </DockPanel>
+</Window>

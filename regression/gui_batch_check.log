@@ -1,0 +1,5 @@
+﻿clicked Run batch
+verdict banner: Batch finished: 2 parts handled  (22 s)
+batch state:    Batch 20261206-022238-batch-32A4: 2 recovered or already NX 10, 0 with warnings, 0 failed, 0 skipped. Geometry recovery (not parametric); 0 hybrid parts accepted (partial feature recovery). See the batch report for every part.
+row: 1 | D:\NX CONVERTER\phase1\samples\incoming\CREATED IN NX 10.prt | Succeeded: no recovery needed (opens in NX 10) |  | 10 s
+row: 2 | D:\NX CONVERTER\phase1\runs\20261205-171823-synthetic-props\make\synthetic_nx12.prt | Succeeded: geometry recovered | not accepted | 11 s

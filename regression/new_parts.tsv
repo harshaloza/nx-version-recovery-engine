@@ -1,0 +1,10 @@
+﻿# Phase 6 corpus additions (2026-12-06): NX 12 saves of NX 10 parts, with their NX 10 originals as references;
+# then each NX 10 original on its own (must stay "no recovery needed"). Files are only read.
+D:\NX CONVERTER\phase1\samples\incoming\nx12\CAP BASE.prt	D:\NX CONVERTER\phase1\samples\incoming\nx10\CAP BASE.prt
+D:\NX CONVERTER\phase1\samples\incoming\nx12\CAP MAIN.prt	D:\NX CONVERTER\phase1\samples\incoming\nx10\CAP MAIN.prt
+D:\NX CONVERTER\phase1\samples\incoming\nx12\DABO.prt	D:\NX CONVERTER\phase1\samples\incoming\nx10\DABO.prt
+D:\NX CONVERTER\phase1\samples\incoming\nx12\RING.prt	D:\NX CONVERTER\phase1\samples\incoming\nx10\RING.prt
+D:\NX CONVERTER\phase1\samples\incoming\nx10\CAP BASE.prt
+D:\NX CONVERTER\phase1\samples\incoming\nx10\CAP MAIN.prt
+D:\NX CONVERTER\phase1\samples\incoming\nx10\DABO.prt
+D:\NX CONVERTER\phase1\samples\incoming\nx10\RING.prt

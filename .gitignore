@@ -1,0 +1,34 @@
+# Whitelist: only source, journals, tools, the regression suite and reports are kept in git.
+# Part files, Parasolid transmits, job folders, NX run folders and build output never are
+# (they are large, and the parts are the user's own design files).
+/*
+!/.gitignore
+!/README.md
+!/PHASE*_REPORT.md
+!/src/
+!/regression/
+!/phase1/
+/phase1/*
+!/phase1/journals/
+!/phase1/tools/
+!/phase1/PHASE1_REPORT.md
+!/phase6/
+/phase6/*
+!/phase6/runs/
+/phase6/runs/*
+!/phase6/runs/20261206-dabo-diag/
+/phase6/runs/20261206-dabo-diag/*
+!/phase6/runs/20261206-dabo-diag/FINDINGS.md
+
+# never, anywhere
+*.prt
+*.x_t
+*.x_b
+*.db
+ugii_*/
+bin/
+obj/
+.vs/
+*.user
+*.suo
+/release/

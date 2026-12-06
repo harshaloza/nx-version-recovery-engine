@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    NX 12 adapter (.NET Framework 4.8).
+    The journals in Journals\ are what run_journal.exe executes inside NX 12 (source journals:
+    proven in Phase 1, no signing needed). This project compiles the SAME files against NX 12's
+    own NXOpen assemblies so that any API that does not exist in NX 12 fails the build, and it
+    enforces the NX journal compiler's limits: C# 5, no System.Core (no LINQ / HashSet).
+    NX assemblies are referenced in place and never copied (Private=false).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Library</OutputType>
+    <LangVersion>5</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <PlatformTarget>x64</PlatformTarget>
+    <NxManagedDir Condition="'$(NxManagedDir)' == ''">C:\Program Files\Siemens\NX 12.0\NXBIN\managed</NxManagedDir>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CS0618</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Journals\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="mscorlib" />
+    <Reference Include="System" />
+    <Reference Include="NXOpen"><HintPath>$(NxManagedDir)\NXOpen.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="NXOpen.UF"><HintPath>$(NxManagedDir)\NXOpen.UF.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="NXOpen.Utilities"><HintPath>$(NxManagedDir)\NXOpen.Utilities.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

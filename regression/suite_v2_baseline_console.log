@@ -1,0 +1,12 @@
+﻿CREATED IN NX 10 SAVE IN NX 12: GeometryRecovered, bodies 16, hybrid 39 features  [job 20261205-233141-CREATED_IN_NX_10_SAVE_IN_NX_12-C12A (tool 0.6.0)]
+CREATED IN NX 10: NoRecoveryNeeded, bodies -, hybrid -  [job 20261205-233556-CREATED_IN_NX_10-7C8B (tool 0.6.0)]
+synthetic_nx12: GeometryRecovered, bodies 2, hybrid not accepted  [job 20261205-233607-synthetic_nx12-9ACE (tool 0.6.0)]
+CAP BASE: GeometryRecovered, bodies 32, hybrid 30 features  [job 20261206-074934-CAP_BASE-516F (tool 0.6.0)]
+CAP MAIN: GeometryRecovered, bodies 30, hybrid 16 features  [job 20261206-075025-CAP_MAIN-8F69 (tool 0.6.0)]
+DABO: Failed, bodies 15, hybrid -  [job 20261206-075536-DABO-5141 (tool 0.6.0)]
+RING: GeometryRecovered, bodies 27, hybrid 30 features  [job 20261206-080736-RING-02D9 (tool 0.6.0)]
+CAP BASE_8: NoRecoveryNeeded, bodies -, hybrid -  [job 20261206-080845-CAP_BASE-A5F3 (tool 0.6.0)]
+CAP MAIN_9: NoRecoveryNeeded, bodies -, hybrid -  [job 20261206-080850-CAP_MAIN-80A9 (tool 0.6.0)]
+DABO_10: NoRecoveryNeeded, bodies -, hybrid -  [job 20261206-080952-DABO-A585 (tool 0.6.0)]
+RING_11: NoRecoveryNeeded, bodies -, hybrid -  [job 20261206-081340-RING-0974 (tool 0.6.0)]
+11 cases -> D:\NX CONVERTER\regression\suite_v2.json
